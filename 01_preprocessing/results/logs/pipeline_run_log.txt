@@ -1,0 +1,46 @@
+Heart Disease Risk Prediction — Group 2026-Y2-S1-KU-06
+Pipeline run log
+=================
+
+This log records a full, clean run of all project notebooks in order,
+executed directly with `jupyter nbconvert --execute` (no errors in any cell).
+
+1. IT25100438_Missing_Data_Handling.ipynb  -> OK, no errors
+2. IT25100437_Categorical_Encoding.ipynb   -> OK, no errors
+3. IT25100492_Outlier_Removal.ipynb        -> OK, no errors
+4. IT25100424_Feature_Engineering.ipynb    -> OK, no errors
+5. IT25100494_Normalization.ipynb          -> OK, no errors
+6. IT25100478_Feature_Selection_PCA.ipynb  -> OK, no errors
+7. group_pipeline.ipynb                    -> OK, no errors
+
+Fixes applied so every notebook runs outside Google Colab and writes to the
+shared results/ folder regardless of where it's launched from:
+  - IT25100424, IT25100437, IT25100438, IT25100478 previously called
+    `from google.colab import files; files.upload()` unconditionally, which
+    raises ModuleNotFoundError outside Colab. Replaced with the same
+    local-file-first loader already used in IT25100492/IT25100494, with a
+    Colab upload fallback only if the CSV truly cannot be found.
+  - The same four notebooks wrote to hardcoded "results/outputs" and
+    "results/eda_visualizations" paths, which only resolve correctly when run
+    from the project root. Run from notebooks/, they were silently writing
+    into a *new* notebooks/results/ tree instead of the shared one. Replaced
+    with the same root-relative resolver already used in
+    IT25100492/IT25100494, so every notebook now writes to the one shared
+    results/ folder no matter where it's launched from.
+
+Final processed dataset: results/outputs/processed_heart_disease.csv
+  Shape: 10,000 rows x 22 columns, 0 missing values
+
+Total EDA charts in results/eda_visualizations: 17
+  (11 member-level charts + 6 group-level charts from group_pipeline.ipynb)
+
+Individual member outputs (CSV + Excel), all produced by this real execution
+and named exactly as each member's own notebook code writes them:
+  - member_missing_data_handled.csv / .xlsx       (IT25100438)
+  - categorical_encoded.csv / .xlsx                (IT25100437)
+  - IT25100492_outliers_capped.csv / .xlsx         (IT25100492)
+  - member_feature_engineered.csv / .xlsx          (IT25100424)
+  - IT25100494_normalized.csv / .xlsx              (IT25100494)
+  - member_feature_selection_results.csv, member_pca_dataset.csv,
+    member_pca_loadings.csv, member_feature_selection_and_pca.xlsx
+                                                    (IT25100478)
